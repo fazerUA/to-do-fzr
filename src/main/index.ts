@@ -1,10 +1,6 @@
 import { app, BrowserWindow, ipcMain } from 'electron'
 import { join } from 'path'
-import { closeDatabase, initDatabase } from './database/db'
-import { rolloverOverdueTasks } from './database/tasksRepository'
-import { registerTasksIpc } from './ipc/tasks'
 import { resolvePreloadPath } from './resolvePreloadPath'
-import { getTodayKey } from '../shared/utils/date'
 
 const isDev = !app.isPackaged
 const preloadPath = resolvePreloadPath(join(__dirname, '../preload'))
@@ -54,14 +50,10 @@ function createWindow(): void {
   }
 }
 
-app.whenReady().then(async () => {
+app.whenReady().then(() => {
   if (process.platform === 'win32') {
     app.setAppUserModelId('com.sticky-todo.app')
   }
-
-  await initDatabase()
-  await rolloverOverdueTasks(getTodayKey())
-  registerTasksIpc()
 
   ipcMain.on('window:minimize', (event) => {
     BrowserWindow.fromWebContents(event.sender)?.minimize()
@@ -95,8 +87,4 @@ app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') {
     app.quit()
   }
-})
-
-app.on('will-quit', () => {
-  void closeDatabase()
 })

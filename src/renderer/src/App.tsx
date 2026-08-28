@@ -6,7 +6,7 @@ import TaskList from './components/TaskList'
 import TitleBar from './components/TitleBar'
 import { useTasksByDate } from './hooks/useTasksByDate'
 import { useWindowAutoHeight } from './hooks/useWindowAutoHeight'
-import { getElectronAPI } from './lib/electron-api'
+import { deleteTask } from './lib/tasks'
 import { formatSelectedDateLabel, getTodayKey, parseDateKey } from './utils/date'
 
 function App(): React.JSX.Element {
@@ -36,26 +36,18 @@ function App(): React.JSX.Element {
     setViewDate(new Date(parsed.getFullYear(), parsed.getMonth(), 1))
 
     if (isSameDate) {
-      void reload()
+      reload()
     }
   }
 
   const handleTaskCreated = async (taskDate: string): Promise<void> => {
     if (taskDate !== selectedDate) {
       handleSelectDate(taskDate)
-    } else {
-      await reload()
     }
   }
 
-  const handleDeleteTask = async (id: number): Promise<void> => {
-    const deleted = await getElectronAPI().deleteTask(id)
-
-    if (!deleted) {
-      throw new Error('Задача не найдена')
-    }
-
-    await reload()
+  const handleDeleteTask = async (id: string): Promise<void> => {
+    await deleteTask(id)
   }
 
   return (
@@ -76,7 +68,7 @@ function App(): React.JSX.Element {
             tasks={tasks}
             loading={loading}
             error={error}
-            onRetry={() => void reload()}
+            onRetry={reload}
             onDeleteTask={handleDeleteTask}
           />
 

@@ -1,6 +1,6 @@
 import { FormEvent, useEffect, useMemo, useState } from 'react'
 import { isValidDateString } from '../../../shared/types/task'
-import { getElectronAPI } from '../lib/electron-api'
+import { createRecurringTasks, createTask } from '../lib/tasks'
 import { getRecurringDatesInMonth, parseDateKey } from '../utils/date'
 
 interface AddTaskFormProps {
@@ -100,12 +100,12 @@ function AddTaskForm({
 
     try {
       if (isRecurring) {
-        await getElectronAPI().createRecurringTasks({
+        await createRecurringTasks({
           text: text.trim(),
           date
         })
       } else {
-        const created = await getElectronAPI().createTask({
+        const created = await createTask({
           text: text.trim(),
           date
         })

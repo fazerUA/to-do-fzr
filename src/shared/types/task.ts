@@ -1,8 +1,9 @@
 export interface Task {
-  id: number
+  id: string
   text: string
   /** Current date the task appears on (YYYY-MM-DD) */
   date: string
+  completed: boolean
   /** Original scheduled date; unchanged when task is carried over */
   original_date: string
   /** Created as part of a recurring month series */

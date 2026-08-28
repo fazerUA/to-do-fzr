@@ -156,6 +156,35 @@
     user-select: none;
   }
 
+  .sync-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.1rem 0.35rem;
+    font-size: 0.68rem;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: rgb(87 83 78);
+    opacity: 0.85;
+  }
+
+  .sync-status__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 9999px;
+    background: rgb(168 162 158);
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35);
+  }
+
+  .sync-status--online .sync-status__dot {
+    background: #4d7c0f;
+  }
+
+  .sync-status--offline .sync-status__dot {
+    background: #a8a29e;
+  }
+
   .title-bar-btn {
     outline: none;
     border: none;

@@ -4,7 +4,7 @@ import { isCarriedOverTask, parseDateKey } from '../utils/date'
 
 interface TaskItemProps {
   task: Task
-  onDelete: (id: number) => Promise<void>
+  onDelete: (id: string) => Promise<void>
 }
 
 const STRIKE_DELAY_MS = 380

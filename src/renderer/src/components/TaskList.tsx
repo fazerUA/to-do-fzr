@@ -8,7 +8,7 @@ interface TaskListProps {
   loading: boolean
   error: string | null
   onRetry: () => void
-  onDeleteTask: (id: number) => Promise<void>
+  onDeleteTask: (id: string) => Promise<void>
 }
 
 function TaskList({
